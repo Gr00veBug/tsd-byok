@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0 (2026-12-04)
+- Source code is now on GitHub: https://github.com/Gr00veBug/tsd-byok
+- License updated: MIT, copyright Gr00veBug (replaces the placeholder author name).
+- No gameplay or code changes from 0.1.0.
+
 ## 0.1.0 (2026-12-04)
 First public release. Tested with Teach my little sister how to drive Demo v1.3.5 (Steam build 27114610) and BepInEx 5.4.23.6.
 

@@ -17,7 +17,7 @@ Nexus contacts uploaders whose name differs from the mod's listed author. Upload
 | Field | Suggested value |
 |---|---|
 | Mod name | TSD BYOK - Bring Your Own AI Key |
-| Version | 0.1.0 |
+| Version | 0.2.0 |
 | Category | Utilities (or Gameplay / AI, whichever the new game page offers) |
 | Summary (short) | Use your own AI provider and API key for the sister. Works with Venice, OpenAI, OpenRouter, Groq, Ollama, LM Studio and any OpenAI-compatible API. In-game menu (F10) with live turn viewer and prompt editing. |
 | Requirements | BepInEx 5.4.23.x (win x64), included in the main file; https://github.com/BepInEx/BepInEx/releases |
@@ -31,14 +31,20 @@ Upload both from `dist/`:
 
 | File | Category on Nexus | Description |
 |---|---|---|
-| `TsdByok-0.1.0-with-BepInEx.zip` | **Main file** | Everything in one zip. Extract into the game folder (next to `teach_sister_to_drive.exe`). Includes an unmodified copy of BepInEx 5.4.23.6. |
-| `TsdByok-0.1.0-mod-only.zip` | **Optional file** | For people who already have BepInEx 5. Only adds `BepInEx/plugins/TsdByok/`. |
+| `TsdByok-0.2.0-with-BepInEx.zip` | **Main file** | Everything in one zip. Extract into the game folder (next to `teach_sister_to_drive.exe`). Includes an unmodified copy of BepInEx 5.4.23.6. |
+| `TsdByok-0.2.0-mod-only.zip` | **Optional file** | For people who already have BepInEx 5. Only adds `BepInEx/plugins/TsdByok/`. |
 
 Both zips are laid out to extract straight into the game folder, so mod managers that "extract to game root" also work.
 
-SHA-256 (as built 2026-12-04):
-- with-BepInEx: `3e551d0cc36fc17cc4c233871381f7d1c49228eef30bb0b6a076253257f56cd5`
-- mod-only: `87c90fd863b8def6ac06fc12fa19ab147d6bf2f9df1f1f735e0f12750865062b`
+SHA-256 (as built 2026-12-04, v0.2.0):
+- with-BepInEx: `4546d70479031fd08c0ba9cd5b0a086dc397bb1278d854a2a347b1267fac792c`
+- mod-only: `989758964ecead8366508481dd1fb180970bd7ae0f1531c48311146c6f2a33a4`
+
+### Uploading 0.2.0 as an update
+Upload both 0.2.0 zips with the same categories, and archive the 0.1.0 files ("Old versions"). Set the page version to 0.2.0. Changelog for Nexus:
+- Source code is now on GitHub: https://github.com/Gr00veBug/tsd-byok
+- License updated (MIT, copyright Gr00veBug).
+- No gameplay changes from 0.1.0; no need to update your settings.
 
 ## Step 4: Banner and images
 **Banner (1300×372):** `banner-1300x372.png`, with her line "As a large language model, I cannot turn left." `banner-1300x372-alt.png` is the other version ("Wait... is my brain running on YOUR API key now?!").
@@ -52,5 +58,4 @@ SHA-256 (as built 2026-12-04):
 
 ## Before you press Publish
 - [ ] Read the whole page once in preview.
-- [ ] Put your Nexus username in `LICENSE` ("the TSD BYOK author") if you want your name on the copyright line.
 - [ ] Optional: a 20–45 s clip of her talking with the menu open makes a good first video.

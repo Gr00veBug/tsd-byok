@@ -44,3 +44,5 @@ BepInEx + HarmonyX patches (the game has no mod API):
 - Gotcha: the game's main menu ignores synthetic SendInput clicks/keys (um win drive), but IMGUI accepts them. A human had to press Continue.
 - Gotcha: Venice qwen-3-8-27b rejects input_audio with HTTP 400; Auto mode falls back to transcribe-first as designed.
 - Release: dist/TsdByok-0.1.0-with-BepInEx.zip (main) and dist/TsdByok-0.1.0-mod-only.zip; um publish check PASS.
+- 2026-12-04: 0.2.0 = repackage only. Source pushed to github.com/Gr00veBug/tsd-byok, LICENSE copyright set to Gr00veBug.
+  Zips rebuilt from the same code (same BepInEx 5.4.23.6 zip, SHA-256 6c57a714…0755); hashes in publish/NEXUS_GUIDE.md.

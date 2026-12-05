@@ -26,10 +26,10 @@ Play **Teach my little sister how to drive (Demo)** with **your own AI provider 
 
 ## Install (2 minutes)
 1. **Open the game folder.** In Steam, right-click the game → **Manage** → **Browse local files**. You should see `teach_sister_to_drive.exe`.
-2. **Extract** `TsdByok-0.1.0-with-BepInEx.zip` into that folder. Choose "replace" if asked. You should now see `winhttp.dll`, `doorstop_config.ini` and a `BepInEx` folder next to the `.exe`.
+2. **Extract** `TsdByok-0.2.0-with-BepInEx.zip` into that folder. Choose "replace" if asked. You should now see `winhttp.dll`, `doorstop_config.ini` and a `BepInEx` folder next to the `.exe`.
 3. **Start the game** and press **F10** on the title screen.
 
-Already have BepInEx 5 installed? Use `TsdByok-0.1.0-mod-only.zip` instead. It only adds `BepInEx/plugins/TsdByok/TsdByok.dll`.
+Already have BepInEx 5 installed? Use `TsdByok-0.2.0-mod-only.zip` instead. It only adds `BepInEx/plugins/TsdByok/TsdByok.dll`.
 
 **Uninstall:** delete `BepInEx/plugins/TsdByok`. To remove BepInEx too, also delete `winhttp.dll`, `doorstop_config.ini`, `.doorstop_version` and the `BepInEx` folder. The game is unchanged on disk; the mod only works while it's loaded.
 
@@ -104,7 +104,7 @@ Cheap, fast models are fine. Models that follow instructions well give the best 
 - *Teach my little sister how to drive* belongs to its developer. This mod is unofficial.
 
 ## License
-MIT for the mod's code (see `LICENSE`). Source: `src/`.
+MIT for the mod's code (see `LICENSE`). Source: https://github.com/Gr00veBug/tsd-byok
 
 ## Build from source
 ```
