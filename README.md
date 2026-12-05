@@ -91,7 +91,6 @@ Cheap, fast models are fine. Models that follow instructions well give the best 
 - Logs: `BepInEx/LogOutput.log` (lines tagged `[TSD BYOK]`). API keys are never written to logs.
 
 ## Known limitations
-- The developer's Gemini setup can send the dashcam image so she can see the road. That image isn't sent through your provider yet.
 - Single-player only. Use at your own risk: a game update can change the code this mod hooks into.
 
 ## Privacy
