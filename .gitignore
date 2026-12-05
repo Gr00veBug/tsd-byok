@@ -1,0 +1,50 @@
+# ---- Build output ----
+bin/
+obj/
+*.pdb
+*.dll
+*.exe
+
+# Release zips go on GitHub Releases / Nexus, not in the repo
+dist/
+*.zip
+*.7z
+
+# ---- IDE / OS ----
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- Secrets: never commit ----
+# The mod's runtime config holds your (DPAPI-encrypted) API key
+settings.json
+*.cfg
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+secrets*
+*credentials*
+
+# ---- Game files / local installs: never commit ----
+BepInEx/
+teach_sister_to_drive_Data/
+winhttp.dll
+doorstop_config.ini
+.doorstop_version
+Prompts/
+decomp/
+decompiled/
+*.log
+
+# ---- Scratch ----
+backups/
+*.reg
+tmp/

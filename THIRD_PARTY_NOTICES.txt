@@ -1,0 +1,19 @@
+Third-party software in the "with BepInEx" download
+=====================================================
+
+The all-in-one zip includes an unmodified copy of BepInEx 5.4.23.6 (win x64),
+exactly as released at https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6
+
+  BepInEx            LGPL-2.1   https://github.com/BepInEx/BepInEx
+  Unity Doorstop     LGPL-2.1   https://github.com/NeighTools/UnityDoorstop
+  HarmonyX           MIT        https://github.com/BepInEx/HarmonyX
+  MonoMod            MIT        https://github.com/MonoMod/MonoMod
+  Mono.Cecil         MIT        https://github.com/jbevain/cecil
+
+Source code for each is available at the links above. You can replace the
+bundled BepInEx with any compatible 5.4.x win x64 release.
+
+The "mod only" zip contains no third-party code.
+
+TSD BYOK itself is MIT licensed (see LICENSE). It contains no files from
+"Teach my little sister how to drive"; it patches the game in memory at runtime.

@@ -1,0 +1,67 @@
+[size=5][b]TSD BYOK: Bring Your Own AI Key[/b][/size]
+
+Play [i]Teach my little sister how to drive[/i] with [b]your own AI provider and API key[/b]. Press [b]F10[/b] in game to choose a provider and model, watch every AI turn live, and edit the sister's prompts while you play.
+
+[quote][b]A note from me[/b]
+I made this mod so people can use their own models, and to hopefully take some of the cost off the developer when people want to mess with the game and build more features or game modes. With this mod, the AI calls go to [b]your[/b] provider and [b]your[/b] bill, not the developer's.
+
+This is an unofficial fan mod. It is not made by or affiliated with the game's developer.[/quote]
+
+[size=4][b]Features[/b][/size]
+[list]
+[*][b]Any OpenAI-compatible provider:[/b] Venice, OpenAI, OpenRouter, Groq, Ollama, LM Studio, or a custom URL. There are presets for each; base URL, key, auth header, extra headers and extra request fields are all editable.
+[*][b]The game's own cloud AI is never contacted[/b] while the mod is on: no requests, no latency probes, no token warm-ups. An optional fallback toggle turns them back on if your provider fails; it is off by default.
+[*][b]Works with text-only models:[/b] your voice can be transcribed first (speech-to-text), so any chat model can play the sister. Models that take audio can also get it directly.
+[*][b]Live tab:[/b] active model and prompt, the last reply, what she heard, latency, tokens per turn and per session, and a cost estimate.
+[*][b]Prompt modding:[/b] export any built-in prompt, edit it, and hot-reload it without restarting.
+[*]The game's [b]local[/b] Gemma model still runs on your GPU for fast steering, free, as in the normal game.
+[*]Your API key is stored [b]encrypted (Windows DPAPI)[/b] and never written to logs.
+[/list]
+
+[size=4][b]Install (2 minutes)[/b][/size]
+[list=1]
+[*]In Steam, right-click the game → [b]Manage[/b] → [b]Browse local files[/b]. You should see [font=Courier New]teach_sister_to_drive.exe[/font].
+[*]Extract the [b]main file[/b] ([font=Courier New]TsdByok-0.1.0-with-BepInEx.zip[/font]) into that folder. You should now see [font=Courier New]winhttp.dll[/font] and a [font=Courier New]BepInEx[/font] folder next to the exe.
+[*]Start the game and press [b]F10[/b].
+[/list]
+Already have BepInEx 5? Use the optional [b]mod-only[/b] file instead.
+
+[size=4][b]Set up your provider[/b][/size]
+[list=1]
+[*][b]F10 → Provider[/b]: pick a preset with [b]New from preset…[/b], or edit the default Venice profile.
+[*]Paste your API key.
+[*]Click [b]Fetch models[/b] and click a model. Models marked [audio] can listen to your voice directly.
+[*]Click [b]Test connection[/b], then [b]Test audio[/b].
+[*]Load a driving scene. [b]Live[/b] should say "byok → your provider is live".
+[/list]
+Audio mode: [b]Transcribe first[/b] works with every model. [b]Send audio to chat model[/b] needs a model that accepts audio. [b]Auto[/b] picks for you.
+
+[size=4][b]Prompt modding[/b][/size]
+[b]F10 → Prompts → Export to overrides[/b], edit the file in [font=Courier New]BepInEx/config/TsdByok/Prompts/[/font], then press [b]Reload prompt now[/b]. Keep the output-format field names ([font=Courier New]horizontal_action:[/font], [font=Courier New]vertical_action:[/font], [font=Courier New]emotion:[/font], [font=Courier New]sister:[/font], [font=Courier New]brother:[/font]). The game reads them to steer the car and show her lines.
+
+[size=4][b]What it costs[/b][/size]
+You pay your provider directly. A turn is roughly [b]3,000 input / 50 output tokens[/b]. She also talks on her own when you're quiet, and each scene load sends one short test turn. Cheap, fast models work fine. Models that follow instructions well give the best results.
+
+[size=4][b]Troubleshooting[/b][/size]
+[list]
+[*][b]F10 does nothing:[/b] check that [font=Courier New]BepInEx/LogOutput.log[/font] exists and contains "TSD BYOK ... loaded". If it doesn't exist, [font=Courier New]winhttp.dll[/font] isn't next to the exe.
+[*][b]She doesn't answer:[/b] the Live and Log tabs show the error. Usual causes are a wrong key or model name, or "Send audio" with a model that doesn't take audio.
+[*]Set things up on the title screen. While driving, keys typed in the menu can also reach the game.
+[/list]
+
+[size=4][b]Known limitations[/b][/size]
+[list]
+[*]The dashcam image that the game's Gemini setup can send isn't sent through your provider yet.
+[*]Single-player only. A game update can break the mod until it's updated.
+[/list]
+
+[size=4][b]Uninstall[/b][/size]
+Delete [font=Courier New]BepInEx/plugins/TsdByok[/font]. To remove BepInEx too, also delete [font=Courier New]winhttp.dll[/font], [font=Courier New]doorstop_config.ini[/font], [font=Courier New].doorstop_version[/font] and the [font=Courier New]BepInEx[/font] folder. The game files are never changed.
+
+[size=4][b]Credits[/b][/size]
+[list]
+[*][url=https://github.com/BepInEx/BepInEx]BepInEx[/url] (LGPL-2.1) and [url=https://github.com/BepInEx/HarmonyX]HarmonyX[/url] (MIT). The main file includes an unmodified BepInEx 5.4.23.6.
+[*]Written with AI assistance: [b]Claude (Anthropic)[/b] in Claude Code. No game files or decompiled code are included.
+[*][i]Teach my little sister how to drive[/i] belongs to its developer. This mod is unofficial.
+[/list]
+Mod code: MIT license. Tested with game v1.3.5 (Steam build 27114610).
