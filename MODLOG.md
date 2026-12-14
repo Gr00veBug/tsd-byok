@@ -46,3 +46,12 @@ BepInEx + HarmonyX patches (the game has no mod API):
 - Release: dist/TsdByok-0.1.0-with-BepInEx.zip (main) and dist/TsdByok-0.1.0-mod-only.zip; um publish check PASS.
 - 2026-12-04: 0.2.0 = repackage only. Source pushed to github.com/Gr00veBug/tsd-byok, LICENSE copyright set to Gr00veBug.
   Zips rebuilt from the same code (same BepInEx 5.4.23.6 zip, SHA-256 6c57a714…0755); hashes in publish/NEXUS_GUIDE.md.
+- 2026-12-13: game updated to Steam build 27286533 (Dec 10: custom 3D models, voices, official Mods menu + ModBuilder).
+  All hooks/reflected members unchanged (BuildPrioritySlots, LlmSessionFactory.Create, GeminiExplicitCache.Resolve,
+  AIPromptLoader.TryLoadCached, ReloadPromptAsync, _promptName/_defaultPromptName/_unavailableModels/_credentialBlockedModels).
+  0.2.0 loads fine on it. Official mod format ("tsd-sister-mod" v1) only has types model/voice and blocks .dll/.exe/scripts,
+  so BYOK stays on BepInEx.
+- New in the game: ILlmTurnHistory / ISisterLineEditable. ModelRouter.ReplaceLastSisterLine / RemoveLastTurn rewrite the
+  sister's last line (SisterReplyGuards, suppressed lines -> "none", Maze). 0.3.0 implements ILlmTurnHistory with
+  TracksTurns=false (session bookkeeping unchanged) and edits our private history to match (mirrors QwenAIManager).
+- 0.3.0 verified: builds against 27286533, loads, 4 patches applied, menu opens, Test connection OK (668 ms).

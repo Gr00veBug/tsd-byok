@@ -20,16 +20,16 @@ Play **Teach my little sister how to drive (Demo)** with **your own AI provider 
 - The game's **local** Gemma model still runs on your GPU for fast steering, free, as in the normal game.
 
 ## Requirements
-- *Teach my little sister how to drive Demo* on Steam (Windows), version 1.3.5 (Steam build 27114610). Other versions may work but haven't been tested.
+- *Teach my little sister how to drive Demo* on Steam (Windows), the December 10, 2026 update (Steam build 27286533) or newer. Steam updates the demo automatically. For the older December 4 build, use TSD BYOK 0.2.0.
 - **BepInEx 5.4.23.x (win x64)**, included in the "with BepInEx" download.
 - An API key from a provider you choose, or a local server such as Ollama or LM Studio, which needs no key.
 
 ## Install (2 minutes)
 1. **Open the game folder.** In Steam, right-click the game → **Manage** → **Browse local files**. You should see `teach_sister_to_drive.exe`.
-2. **Extract** `TsdByok-0.2.0-with-BepInEx.zip` into that folder. Choose "replace" if asked. You should now see `winhttp.dll`, `doorstop_config.ini` and a `BepInEx` folder next to the `.exe`.
+2. **Extract** `TsdByok-0.3.0-with-BepInEx.zip` into that folder. Choose "replace" if asked. You should now see `winhttp.dll`, `doorstop_config.ini` and a `BepInEx` folder next to the `.exe`.
 3. **Start the game** and press **F10** on the title screen.
 
-Already have BepInEx 5 installed? Use `TsdByok-0.2.0-mod-only.zip` instead. It only adds `BepInEx/plugins/TsdByok/TsdByok.dll`.
+Already have BepInEx 5 installed? Use `TsdByok-0.3.0-mod-only.zip` instead. It only adds `BepInEx/plugins/TsdByok/TsdByok.dll`.
 
 **Uninstall:** delete `BepInEx/plugins/TsdByok`. To remove BepInEx too, also delete `winhttp.dll`, `doorstop_config.ini`, `.doorstop_version` and the `BepInEx` folder. The game is unchanged on disk; the mod only works while it's loaded.
 
@@ -83,6 +83,11 @@ You pay your provider directly. From testing:
 
 Cheap, fast models are fine. Models that follow instructions well give the best results, and very small models sometimes drop fields.
 
+## The game's own Mods menu
+The December 10 update added an official Mods menu for **3D models and voices**. Those mods work alongside TSD BYOK: they change how she looks and sounds, and TSD BYOK changes which AI writes her lines.
+
+TSD BYOK can't be an official mod itself. The game's mod format only accepts models and voices and deliberately refuses code (`.dll`, `.exe`, scripts), so it stays a BepInEx plugin.
+
 ## Troubleshooting
 - **F10 does nothing:** check that `BepInEx/LogOutput.log` exists and contains `TSD BYOK ... loaded`. If the file is missing, BepInEx isn't loading: make sure `winhttp.dll` is next to `teach_sister_to_drive.exe`.
 - **She doesn't answer:** open **Live**, which shows the last error, or the **Log** tab. Usual causes are a wrong key or model name, or a model that rejects audio while Audio mode is "Send audio".
@@ -111,3 +116,5 @@ dotnet build -c Release                                   # GameDir defaults to 
 dotnet build -c Release -p:GameDir="D:\Games\teach sister to drive Demo"
 ```
 The build references the game's `Managed/*.dll` and `BepInEx/core` from your own install. Nothing from the game is copied into the output.
+
+To make the release zips: `python tools/pack.py <BepInEx_win_x64_5.4.23.6.zip> <version>`. The script checks the BepInEx zip against the official release hash.

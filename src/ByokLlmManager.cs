@@ -24,7 +24,7 @@ namespace TsdByok
     /// Plugs into the game's LegacyTurnBasedLlmSession exactly like the shipped OpenAIManager does,
     /// but talks to the player's own OpenAI-compatible provider.
     /// </summary>
-    public class ByokLlmManager : ILLMMnager, ILlmHeardTranscript
+    public class ByokLlmManager : ILLMMnager, ILlmHeardTranscript, ILlmTurnHistory
     {
         private static readonly string[] KnownFields =
         {
@@ -37,6 +37,15 @@ namespace TsdByok
         private readonly List<(string role, string text)> _history = new List<(string, string)>();
 
         public string LastHeardTranscript { get; private set; }
+
+        // ILlmTurnHistory (game 2026-12-10+): the game rewrites or drops the sister's last line (reply guards,
+        // suppressed lines, Maze) and expects the model's own history to follow. TracksTurns stays false so the
+        // session keeps recording turns exactly as before; we only follow the edits.
+        private string _recordedAssistant;
+        public bool TracksTurns => false;
+        public string LastUserTranscript { get; private set; }
+        public string LastAssistantRaw { get; private set; }
+        public bool LastTurnRecorded => _recordedAssistant != null;
 
         public ByokLlmManager(string systemPrompt, Dictionary<string, object> responseFormat)
         {
@@ -66,6 +75,7 @@ namespace TsdByok
             TurnLog.Error = null;
             TurnLog.SttMs = 0;
             LastHeardTranscript = null;
+            _recordedAssistant = null;
 
             try
             {
@@ -131,6 +141,11 @@ namespace TsdByok
                 _history.Add(("user", silent ? "(silence)" : transcript ?? LastHeardTranscript ?? "(voice)"));
                 _history.Add(("assistant", reply));
                 TrimHistory();
+                _recordedAssistant = reply;
+                LastAssistantRaw = LlmTranscriptLabel.StripTimestamps(reply);
+                // Same value the session stores for this turn, so its own memory copy can follow edits too.
+                LlmTranscriptLabel.TrySplit(reply, out _, out string splitTranscript);
+                LastUserTranscript = splitTranscript ?? TranscriptContextEcho.Strip(LastHeardTranscript, additionalInfo) ?? string.Empty;
 
                 TurnLog.LatencyMs = (Time.realtimeSinceStartup - t0) * 1000f;
                 TurnLog.Transcript = silent ? "(silence)" : LastHeardTranscript;
@@ -154,6 +169,32 @@ namespace TsdByok
                 Plugin.Log("turn failed: " + TurnLog.Error);
                 throw;
             }
+        }
+
+        public bool ReplaceLastSisterLine(string newLine, out string replacedRaw)
+        {
+            replacedRaw = null;
+            int last = _history.Count - 1;
+            if (_recordedAssistant == null || string.IsNullOrEmpty(newLine) || last < 0
+                || _history[last].role != "assistant" || _history[last].text != _recordedAssistant)
+                return false;
+            replacedRaw = SisterLineText.Replace(_recordedAssistant, newLine);
+            _history[last] = ("assistant", replacedRaw);
+            _recordedAssistant = replacedRaw;
+            LastAssistantRaw = LlmTranscriptLabel.StripTimestamps(replacedRaw);
+            Plugin.Log("game edited the sister's last line → \"" + newLine + "\" (history updated)");
+            return true;
+        }
+
+        public bool RemoveLastTurn()
+        {
+            int last = _history.Count - 1;
+            if (_recordedAssistant == null || last < 1 || _history[last].text != _recordedAssistant || _history[last - 1].role != "user")
+                return false;
+            _history.RemoveRange(last - 1, 2);
+            _recordedAssistant = null;
+            Plugin.Log("game removed the last turn (history updated)");
+            return true;
         }
 
         private void TrimHistory()
